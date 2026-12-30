@@ -397,36 +397,24 @@ function beast(){
  el=(x,y,z,a,b,c)=>{const q=len(x/a,y/b,z/c),g=len(x/a/a,y/b/b,z/c/c);return g<1e-9?-mn(a,b,c):q*(q-1)/g},
  cap=(x,y,z,a,b,r,s)=>{const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],X=x-a[0],Y=y-a[1],Z=z-a[2],t=mx(0,mn(1,(X*u+Y*v+Z*w)/(u*u+v*v+w*w)));return len(X-u*t,Y-v*t,Z-w*t)-r-(s-r)*t},
  chain=(x,y,z,p,k)=>{let d=1e9;for(let i=1;i<p.length;i++)d=mix(d,cap(x,y,z,p[i-1],p[i],p[i-1][3],p[i][3]),k);return d};
- const horn=[],arm=[[13.5,1,26,5.8],[20.5,-2,18.5,5.6],[15.5,-11.5,13.5,5]],tail=[[0,13,8,5],[6,23,6.5,3.8],[14,27,10,2.9],[17,26,18,2.2]],
- spikes=[[-7,54,-9,63,3.4],[2,54.5,3,64,3.8],[10.5,50,15,58,3.5],[14.5,42,21,47,3],[14.5,28,21,31,2.9],[15.5,19,21.5,21,2.5]];
- for(let i=0;i<19;i++){const t=i/18,u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];horn.push([[10,28,32,23],[-3,-2,-5,-9],[50,49,66,78]].map(p=>p.reduce((s,v,k)=>s+v*b[k],0)).concat(6.4*u**.75+.6+(i>3&&i<12?i%2*.45:0)))}
- const S=spikes.map(([a,b,c,d,r])=>[[0,a,b],[0,c,d],r]),claw=[-1,0,1].map(k=>[[11.5+k*4.2,-14.5,3.2],[11.5+k*4.6,-19.8,1.7]]),P=[[17.2,25.7,20],[18.8,24.5,29],[2.6,-20,43.6],[14.5,-14.2,49],[5.6,-21.8,31],[6.4,-23,36.6],[17,0,41],[31,4,46],[21,-5.2,42.4],[28.5,-.6,45.3]];
+ const horn=[],tail=[[0,16,20,2.4],[1.5,22,20.5,2],[5,25.5,25,1.8]],
+ rb=(x,y,z,a,b,c,r)=>{const X=abs(x)-a+r,Y=abs(y)-b+r,Z=abs(z)-c+r;return len(mx(X,0),mx(Y,0),mx(Z,0))+mn(mx(X,Y,Z),0)-r},
+ arc=(x,z,r,w)=>z>0?abs(len(x,0,z)-r*(1+(w-1)*z/len(x,0,z))):len(abs(x)-r,0,z);
+ for(let i=0;i<15;i++){const t=i/14,u=1-t,b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];horn.push([[13,24.5,31,26.5],[-1,-1,-2,-3.5],[41,41,46.5,55.5]].map(p=>p.reduce((s,v,k)=>s+v*b[k],0)).concat(4.4*u+2.6))}
  let tone=0; /* above 0: second colour */
- const f=(x,y,z)=>{const a=abs(x);let c=1e9,eye=0;
-  let d=mix(el(x,y-4,z-17,15,12.5,15),el(x,y-1,z-24,14,11,9),4);
-  d=mix(d,el(a-10.5,y-1,z-8,8,10,9),3);d=mix(d,el(a-11.5,y+7,z-4,7.4,9.5,5.6),2);
-  if(z<34){c=el(x,y,z-15.5,10.5,10.6,12.5)+.5*Math.pow(.5+.5*Math.cos(z*1.45),6);
-   for(let k=-1;k<2;k++){c=mn(c,cap(a,y,z,claw[k+1][0],claw[k+1][1],2.3,.7));d=mix(d,el(a-15-k*3,y+16.3+abs(k)*.4,z-12.6,1.9,2.6,3.6),.5)}}
-  d=mix(d,chain(a,y,z,arm,2),1.6);
-  if(y>8){d=mix(d,chain(x,y,z,tail,2),2);c=mn(c,cap(x,y,z,P[0],P[1],3.9,.6))}
-  if(z>20){
-   let h=mix(el(x,y+3,z-41,20,16.5,15),el(x,y+8,z-33.5,17,12.5,8.5),5);
-   h=mix(h,el(x,y+15.5,z-32.6,12,8.6,6.6),2.5);
-   let e=el(a-8.3,y+14.2,z-41,5.3,5.4,5);
-   h=mix(h,cap(a,y,z,P[2],P[3],2.9,2.2),1.6);
-   if(y<-14){const q=len(a-8.6,0,(z-39.9)*.8)-1.35;e=cut(e,mx(q,-e-.9),.15);if(e<c&&y<-15&&z<46)eye=q;
-    h=cut(h,mx(len(0,mx(a-5,0),z-30.8-.03*a*a)-.7,abs(h)-1.3),.3);
-    c=mn(c,cap(a,y,z,P[4],P[5],1.9,.45));
-    h=cut(mix(h,el(x,y+23.6,z-37.2,4.4,2.6,2.5),.7),el(a-1.9,y+26.1,z-36.8,1.1,1.3,.9),.4)}
-   c=mn(c,e);
-   h=mix(h,cap(a,y,z,P[6],P[7],5,.8),1.2);
-   const n=cap(a,y,z,P[8],P[9],2.4,.7);h=cut(h,n,.8);
-   if(z>38&&a>4)c=mn(c,chain(a,y,z,horn,.5));
-   d=mix(d,h,2.2)}
-  if(y>-15&&abs(x)<8)for(let i=0;i<6;i++)c=mn(c,cap(x,y,z,S[i][0],S[i][1],S[i][2],.6));
-  tone=eye&&d-c>-1?mn(d-c,eye*2):d-c;return mx(mix(d,c,.7),-z)};
+ const f=(x,y,z)=>{const a=abs(x);let c=1e9,ink=9,d=rb(x,y,z-26.5,23.5,19.5,19.5,15);const b=d;
+  if(z<18){const h=rb(a-12.6,abs(y)-10.2,z-6,7.8,7.8,8,5.2);d=mix(d,h,2.6);c=mx(h-.45,z-4.6)}
+  if(a>17&&z<44){const X=a-25.2,Z=z-32.5,p=X*.94-Z*.34,q=X*.34+Z*.94;d=mix(d,el(p,y,q,8,3.6,5),1.8);if(y<3)c=mn(c,el(p-.6,y+2.7,q,5.4,1.8,3))}
+  if(y>12){d=mix(d,chain(x,y,z,tail,2),1.6);c=mn(c,el(x-5.6,y-26,z-28.5,3.3,3.3,4.6))}
+  if(z>32){c=mn(c,chain(a,y,z,horn,.5),mix(mix(el(x,y+7,z-46.6,3.4,4,4.6),el(a-4.6,y+6,z-45.6,3.2,3.6,3.4),1),el(x,y+2,z-46,4,4.5,3.4),1))}
+  if(y<-8){
+   const m=el(x,y+18,z-18.6,13.6,8.6,8.4);
+   c=mn(c,len(arc(a-11.2,z-29.6,4.1,1.15),b,0)-1.35,mx(len((a-18.4)/3,0,(z-22.8)/2.2)*2.2-2.2,abs(b)-1));
+   if(y<-19)ink=mn(arc(x,17.4-z,4.4,.8)-.85,(len((a-4.7)/1.55,0,(z-22)/2)-1)*1.55);
+   c=mn(c,ink<2?cut(m,mx(ink,abs(m)-.9),.25):m)}
+  tone=mn(d-c,ink*2);return mx(mix(d,c,.6),-z)};
  /* turn the shape into a surface */
- const s=.85,o=[-34,-31,-1.7],nx=81,ny=75,nz=98,F=new Float32Array(nx*ny*nz),B=3,I=(i,j,k)=>(k*ny+j)*nx+i;
+ const s=.85,o=[-35.3,-31,-1.7],nx=84,ny=78,nz=79,F=new Float32Array(nx*ny*nz),B=3,I=(i,j,k)=>(k*ny+j)*nx+i;
  for(let k=0;k<nz;k+=B)for(let j=0;j<ny;j+=B)for(let i=0;i<nx;i+=B){
   const c=f(o[0]+(i+1)*s,o[1]+(j+1)*s,o[2]+(k+1)*s),far=abs(c)>3.4;
   for(let c2=k;c2<mn(k+B,nz);c2++)for(let b=j;b<mn(j+B,ny);b++)for(let a=i;a<mn(i+B,nx);a++)F[I(a,b,c2)]=far?c:f(o[0]+a*s,o[1]+b*s,o[2]+c2*s)||1e-6}
