@@ -402,19 +402,21 @@ function beast(){
   p=at(t),q=at(t+.001),d=p.map((x,i)=>q[i]-x),l=Math.hypot(...d),[X,Y,Z]=d.map(x=>x/l),s=Math.sin(cap)*r(t),a=Math.abs(Y)>.9?[1,0,0]:[0,1,0],
   m=[a[1]*Z-a[2]*Y,a[2]*X-a[0]*Z,a[0]*Y-a[1]*X],k=Math.hypot(...m),M=m.map(x=>x/k),N=[Y*M[2]-Z*M[1],Z*M[0]-X*M[2],X*M[1]-Y*M[0]],b=v*2*Math.PI;
   return p.map((x,i)=>x+[X,Y,Z][i]*s+(M[i]*Math.cos(b)+N[i]*Math.sin(b))*rr)});
- const B=[[0,0,25],[24,20,20.5],.68],M=[[0,-17.5,19],[12.5,8,7.6],.82];
+ const B=[[0,0,26],[25,20,20.5],.56],M=[[0,-17.5,18.5],[14,8.5,8.2],.7];
  const face=([c,r,e],x,z)=>c[1]-r[1]*Math.max(0,1-Math.abs((x-c[0])/r[0])**(2/e)-Math.abs((z-c[2])/r[2])**(2/e))**(e/2);
  blob(...B);blob(...M);
- tube(t=>{const x=(t-.5)*9,z=14.6+Math.abs(t-.5)**2*9;return[x,face(M,x,z)+.1,z]},()=>1.05);
+ tube(t=>{const x=(t-.5)*15,z=13.6+2.2*Math.cos((t-.5)*2*Math.PI);return[x,face(M,x,z)+.1,z]},()=>1.05);
  for(const s of [1,-1]){
-  blob([s*4.6,face(M,4.6,21.4)+.2,21.4],[1.5,1.2,1.9],1);
-  tube(t=>{const a=t*Math.PI,x=11.5+4.3*Math.cos(a),z=28.5+4.6*Math.sin(a);return[s*x,face(B,x,z)+.2,z]},()=>1.45);
-  blob([s*17.2,face(B,17.2,22.5)+.6,22.5],[3.3,1.7,2.4],1);
-  blob([s*25.5,1,33],[7.5,3.4,4.6],1,s*-.35);
-  tube(t=>{const a=t*1.75;return[s*(12.5+9*Math.sin(a)),0,41+8.5*(1-Math.cos(a))]},t=>6.8-4*t);
-  blob([s*12,-10.5,5.4],[7.6,8,5.4],.62);blob([s*12.5,11,5.4],[7.6,7.6,5.4],.62)}
- blob([0,-5,46.5],[3.2,3.4,4.4],1);blob([-4.2,-5,45],[3,3,3.6],1,.5);blob([4.2,-5,45],[3,3,3.6],1,-.5);
- tube(t=>[5*Math.sin(t*3),17+9*t,20+9*t*t],()=>1.8);blob([1,27,30.5],[3.4,3.4,4.2],1);
+  tube(t=>{const x=5.6+.5*t,z=14.6+5*t;return[s*x,face(M,5.6,14.6)-.5+.5*t,z]},t=>1.7-1.1*t);
+  blob([s*4.6,face(M,4.6,22)+.2,22],[2,1.3,1.6],1,s*.35);
+  blob([s*11,face(B,11,30)+.5,30],[4.6,2,3.7],.9,s*.2);
+  tube(t=>{const x=4.2+15*t,z=32+5.6*t;return[s*x,face(B,x,z)-.9,z]},t=>2.3+.7*Math.sin(t*Math.PI));
+  blob([s*26,2,32],[7,3.2,4],.9,s*-.15);
+  tube(t=>{const a=t*2.2;return[s*(15+17*Math.sin(a)),-5*t*t,39+17*(1-Math.cos(a))]},t=>8.2*(1-t)**.85+1.3);
+  blob([s*13.5,-11,6],[8.8,9.2,6],.5);blob([s*13.5,11,6],[8.6,8.4,6],.5);
+  for(const k of [-1,0,1])blob([s*13.5+k*4.6,-19.6,3.2],[1.9,2.6,2.6],.9)}
+ for(const [x,z,h,l] of [[0,46,7.5,0],[-5,45,5.8,.4],[5,45,5.8,-.4]])blob([x,-6,z],[3.2,3.6,h],1.25,l);
+ tube(t=>[6*Math.sin(t*3),17+10*t,18+14*t*t],()=>1.9);blob([1,27.5,34],[3.4,3.4,5.6],1.2);
  return{pos:new Float32Array(out),name:'示範模型：小印獸',qty:1,demo:true}}
 
 /* ---------- 3D view ---------- */
